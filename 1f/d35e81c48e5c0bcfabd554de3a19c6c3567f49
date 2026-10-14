@@ -1,0 +1,38 @@
+.codex-plugin/plugin.json
+  s_7a13447fbf8113::t_c243b8ef0625b2 3
+skills/refactor-pr-duplication/SKILL.md
+  s_7a13447fbf8113::t_aa58ce430e420b 12-25
+  s_7a13447fbf8113::t_c4afa9004d664c 1-2,4-5,7
+  s_7a13447fbf8113::t_f8e536be1c1db8 3,6,8-11,26-47
+skills/production-engineering/SKILL.md
+  s_7a13447fbf8113::t_f8e536be1c1db8 50
+README.md
+  s_7a13447fbf8113::t_f8e536be1c1db8 101
+skills/refactor-pr-duplication/scripts/pr-context.py
+  s_7a13447fbf8113::t_aa58ce430e420b 1-5,7-16,23-70,85-96,100-119,123-126,130-146,150-157,165-166
+  s_7a13447fbf8113::t_7f8199b9e7ad8f 6,17-22,74,84
+  s_7a13447fbf8113::t_4621ca64685805 71-73,97-99,120-122,127-129,147-149,158-164
+  s_7a13447fbf8113::t_942c2950085d7b 75-83
+tests/test_pr_context.py
+  s_7a13447fbf8113::t_6db88f6afecff9 1-58,62-111,130-134,138-174,183-198,209-231
+  s_7a13447fbf8113::t_4621ca64685805 59-61,112-129,135-137,175-182
+  s_7a13447fbf8113::t_7f8199b9e7ad8f 199-208
+skills/refactor-pr-duplication/agents/openai.yaml
+  s_7a13447fbf8113::t_c4afa9004d664c 1-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "1fd35e81c48e5c0bcfabd554de3a19c6c3567f49",
+  "prompts": {},
+  "sessions": {
+    "s_7a13447fbf8113": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a13bc4-373a-7bb1-8d86-07d8f2c61fae",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
