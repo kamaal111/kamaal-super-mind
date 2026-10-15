@@ -1,0 +1,40 @@
+skills/reword-git-commit/SKILL.md
+  s_893ad9d06158d2::t_25364c61ff592c 53-54
+  s_893ad9d06158d2::t_65b7e06a61948e 55-58
+  s_893ad9d06158d2::t_c28f5e6ba67545 59-60
+skills/production-engineering/SKILL.md
+  s_893ad9d06158d2::t_25364c61ff592c 45-46
+skills/git-commit-message/SKILL.md
+  s_893ad9d06158d2::t_25364c61ff592c 3,30-36,38-42,47-55,69-70,95,110,129-143
+  s_893ad9d06158d2::t_65b7e06a61948e 10-11,16-22,37,71-73
+  s_893ad9d06158d2::t_160cc692a88652 101-102,116,123-124
+  s_893ad9d06158d2::t_5f94eba4080ada 144
+skills/commit/SKILL.md
+  s_893ad9d06158d2::t_25364c61ff592c 57-59
+.codex-plugin/plugin.json
+  s_893ad9d06158d2::t_11b1a88b001cff 3
+skills/git-commit-message/agents/openai.yaml
+  s_893ad9d06158d2::t_25364c61ff592c 3-4
+skills/gitbutler-session-commit/SKILL.md
+  s_893ad9d06158d2::t_25364c61ff592c 38-40
+skills/pull-request/SKILL.md
+  s_893ad9d06158d2::t_25364c61ff592c 9-10
+README.md
+  s_893ad9d06158d2::t_25364c61ff592c 96-97
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9daa9ed4568b8e574ed322059dcaa1c503062b10",
+  "prompts": {},
+  "sessions": {
+    "s_893ad9d06158d2": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1410a-5e85-7e20-ba2c-7b389ddabd67",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
