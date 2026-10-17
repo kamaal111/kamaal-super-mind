@@ -1,0 +1,74 @@
+hooks/codex.json
+  s_f7ca04a7bf5e15::t_9897ea4032ef40 1-27
+README.md
+  s_f7ca04a7bf5e15::t_c5fdeffb173076 121-122
+  s_f7ca04a7bf5e15::t_bcf030a7376d29 165
+  s_f7ca04a7bf5e15::t_9b8cca393aa721 10-12,38-88,120
+  s_f7ca04a7bf5e15::t_23767714aebc15 147-155
+.codex-plugin/plugin.json
+  s_f7ca04a7bf5e15::t_9897ea4032ef40 13
+  s_f7ca04a7bf5e15::t_928134355eced8 3
+skills/production-engineering/SKILL.md
+  s_f7ca04a7bf5e15::t_9b8cca393aa721 50
+tests/test_duplication_review.py
+  s_f7ca04a7bf5e15::t_49452d021d784e 5,34,63-75,77-78,80,305-316,319,321-349
+  s_f7ca04a7bf5e15::t_56590e919bccfb 51-53
+  s_f7ca04a7bf5e15::t_8c32bb0328e63c 230-232
+  s_f7ca04a7bf5e15::t_c5fdeffb173076 249-259,263-273,277-304,317-318,320,350
+  s_f7ca04a7bf5e15::t_23767714aebc15 229,233-235
+  s_f7ca04a7bf5e15::t_c5df29f8e306e9 1-4,6-33,35-50,54-62,76,79,81-211,215-228,236-248,351-353
+  s_f7ca04a7bf5e15::t_859f090db74870 212-214,260-262,274-276
+tests/test_install.sh
+  s_f7ca04a7bf5e15::t_7c59af18703a24 99-100,305-365
+  s_f7ca04a7bf5e15::t_76b018ec3c2942 366
+hooks/claude.json
+  s_f7ca04a7bf5e15::t_9897ea4032ef40 1-26
+skills/refactor-pr-duplication/agents/openai.yaml
+  s_f7ca04a7bf5e15::t_9b8cca393aa721 2-4
+skills/refactor-pr-duplication/SKILL.md
+  s_f7ca04a7bf5e15::t_9b8cca393aa721 3,6,8-31,45-47,61,70
+uninstall.sh
+  s_f7ca04a7bf5e15::t_7c59af18703a24 56-57
+  s_f7ca04a7bf5e15::t_c5fdeffb173076 29
+tests/test_cursor_hooks.py
+  s_f7ca04a7bf5e15::t_e6c31c85e33aa1 1-37,43-64,68-71,75-123
+  s_f7ca04a7bf5e15::t_859f090db74870 38-42,65-67,72-74
+tests/test_uninstall.sh
+  s_f7ca04a7bf5e15::t_7c59af18703a24 82-83,203-236
+  s_f7ca04a7bf5e15::t_f2265b399e3f5a 237
+.claude-plugin/plugin.json
+  s_f7ca04a7bf5e15::t_9897ea4032ef40 3
+lib/cursor_hooks.py
+  s_f7ca04a7bf5e15::t_7c59af18703a24 22-23
+  s_f7ca04a7bf5e15::t_859f090db74870 28-30,32-34,37-39,75-78
+  s_f7ca04a7bf5e15::t_e6c31c85e33aa1 1-21,24-27,31,35-36,40-74,79-84
+tests/mocks/curl
+  s_f7ca04a7bf5e15::t_7c59af18703a24 11-14
+lib/common.sh
+  s_f7ca04a7bf5e15::t_7c59af18703a24 17,43-71
+  s_f7ca04a7bf5e15::t_34315aea824713 72
+install.sh
+  s_f7ca04a7bf5e15::t_7c59af18703a24 31,47-51,98,120-121
+hooks/duplication_review.py
+  s_f7ca04a7bf5e15::t_859f090db74870 60-65,70-72,92-95,151-155,187-188,194-201,218-229
+  s_f7ca04a7bf5e15::t_e6c31c85e33aa1 172-173
+  s_f7ca04a7bf5e15::t_8c32bb0328e63c 123-127
+  s_f7ca04a7bf5e15::t_23767714aebc15 116-118,120-122,128-129,138,162-163,215-217
+  s_f7ca04a7bf5e15::t_9897ea4032ef40 1-59,66-69,73-91,96-115,119,130-137,139-150,156-161,164-171,174-186,189-193,202-214,230-234
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "c37af0f0a1ca46d7e3005394f20be12c8f9275be",
+  "prompts": {},
+  "sessions": {
+    "s_f7ca04a7bf5e15": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a14a50-ba0a-77b3-a7c2-83b45ecb5974",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
