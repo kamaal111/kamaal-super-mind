@@ -1,0 +1,32 @@
+skills/swift-best-practices/SKILL.md
+  s_acb806bd9fbb10::t_e50de4a7648c7c 30-59,63,66
+skills/typescript-best-practices/SKILL.md
+  s_acb806bd9fbb10::t_8a13b50927c665 43,48-52
+  s_acb806bd9fbb10::t_e50de4a7648c7c 30-34,38-39,41-42,44-45,47,54-55,57-58
+  s_acb806bd9fbb10::t_b5a6e9238640be 35-37,40,46,53,56,59
+skills/production-engineering/SKILL.md
+  s_acb806bd9fbb10::t_d992b3293e3367 40
+  s_acb806bd9fbb10::t_e50de4a7648c7c 22,38-39
+.codex-plugin/plugin.json
+  s_acb806bd9fbb10::t_b5a6e9238640be 3
+skills/java-best-practices/SKILL.md
+  s_acb806bd9fbb10::t_d992b3293e3367 3,8-36
+README.md
+  s_acb806bd9fbb10::t_d992b3293e3367 174
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2542310f367e0c6e617ac2a635ab16ce1b539f1e",
+  "prompts": {},
+  "sessions": {
+    "s_acb806bd9fbb10": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a14a6a-c405-7b11-b6ac-6a7875cfb18d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
