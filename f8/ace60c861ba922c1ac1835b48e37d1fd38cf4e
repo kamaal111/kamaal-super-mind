@@ -1,0 +1,34 @@
+skills/java-best-practices/SKILL.md
+  s_3d44a539ac7fa8::t_c90f79210cb162 17-21
+skills/production-engineering/SKILL.md
+  s_3d44a539ac7fa8::t_c90f79210cb162 25-32
+skills/typescript-best-practices/SKILL.md
+  s_3d44a539ac7fa8::t_c90f79210cb162 17-21
+README.md
+  s_3d44a539ac7fa8::t_8824fcdcb92400 55-60
+.codex-plugin/plugin.json
+  s_3d44a539ac7fa8::t_800a89f1cb9ca3 3
+skills/swift-best-practices/SKILL.md
+  s_3d44a539ac7fa8::t_c90f79210cb162 17-21
+hooks/duplication_review.py
+  s_3d44a539ac7fa8::t_99976016eb7c49 15,100,146-150
+tests/test_duplication_review.py
+  s_3d44a539ac7fa8::t_99976016eb7c49 95-98
+  s_3d44a539ac7fa8::t_8824fcdcb92400 121-132
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "f8ace60c861ba922c1ac1835b48e37d1fd38cf4e",
+  "prompts": {},
+  "sessions": {
+    "s_3d44a539ac7fa8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a14a86-ff00-7cd2-aa2a-0bbff9ae5c6d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
