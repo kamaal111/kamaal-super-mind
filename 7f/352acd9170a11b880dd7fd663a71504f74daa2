@@ -1,0 +1,28 @@
+README.md
+  s_9970b8ded22c91::t_e7651db9ef513d 45-48
+  s_9970b8ded22c91::t_74bf2c754b9af7 49
+skills/refactor-pr-duplication/SKILL.md
+  s_9970b8ded22c91::t_e7651db9ef513d 8-17
+skills/production-engineering/SKILL.md
+  s_9970b8ded22c91::t_e7651db9ef513d 74
+hooks/duplication_review.py
+  s_9970b8ded22c91::t_e7651db9ef513d 104-105,119-125
+.codex-plugin/plugin.json
+  s_9970b8ded22c91::t_c3cc90aa385b9b 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "7f352acd9170a11b880dd7fd663a71504f74daa2",
+  "prompts": {},
+  "sessions": {
+    "s_9970b8ded22c91": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a173fa-1974-7460-857c-d0a96d285e1d",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
