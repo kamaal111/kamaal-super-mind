@@ -1,0 +1,39 @@
+.codex-plugin/plugin.json
+  s_be0de6b0606862::t_6b80e453979f1d 3
+skills/commit/SKILL.md
+  s_424c9343ab6ef9::t_0d181f706c5968 49-52
+skills/gitbutler-cli/SKILL.md
+  s_424c9343ab6ef9::t_cffef46864db2c 109-111,126-129,131-132
+skills/gitbutler-session-commit/SKILL.md
+  s_424c9343ab6ef9::t_c7563f97684400 34-37,48-49,53-79
+skills/gitbutler-session-commit/scripts/commit-selected.sh
+  s_424c9343ab6ef9::t_6f24d18766a2aa 33
+skills/gitbutler-session-commit/scripts/guarded_commit.py
+  s_424c9343ab6ef9::t_949a9ab54bc788 1-195
+tests/test_guarded_commit.py
+  s_424c9343ab6ef9::t_548f7c9a40dd39 1-190
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "93065bc238ec712e0c3eb600b354ca1ab8cf54ce",
+  "prompts": {},
+  "sessions": {
+    "s_424c9343ab6ef9": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a174df-afa7-7773-a7c8-0d685b8643a8",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    },
+    "s_be0de6b0606862": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a174e9-91c3-7750-a9e9-50c0660d741e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
