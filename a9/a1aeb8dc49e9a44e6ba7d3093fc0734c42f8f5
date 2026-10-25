@@ -1,0 +1,38 @@
+tests/test_guarded_commit.py
+  s_05e534de95bfc6::t_e8f77e69b21ce9 12
+skills/commit/references/gitbutler-recovery.md
+  s_05e534de95bfc6::t_e8f77e69b21ce9 1-27
+skills/gitbutler-multi-agent/SKILL.md
+  s_05e534de95bfc6::t_5425d731c16e84 93-94
+  s_05e534de95bfc6::t_e8f77e69b21ce9 79
+README.md
+  s_05e534de95bfc6::t_e8f77e69b21ce9 173,181
+skills/commit/SKILL.md
+  s_05e534de95bfc6::t_e8f77e69b21ce9 3,43-45,53-56,71-72,81-86,91-92
+  s_05e534de95bfc6::t_5425d731c16e84 93-94
+tests/test_gitbutler_helpers.sh
+  s_05e534de95bfc6::t_e8f77e69b21ce9 7
+.codex-plugin/plugin.json
+  s_05e534de95bfc6::t_5425d731c16e84 3
+skills/production-engineering/SKILL.md
+  s_05e534de95bfc6::t_e8f77e69b21ce9 72,76
+skills/gitbutler-cli/SKILL.md
+  s_05e534de95bfc6::t_e8f77e69b21ce9 121-123,128-130,138
+  s_05e534de95bfc6::t_5425d731c16e84 144-145
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a9a1aeb8dc49e9a44e6ba7d3093fc0734c42f8f5",
+  "prompts": {},
+  "sessions": {
+    "s_05e534de95bfc6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a174ec-b837-7e12-8058-7ac7cddfff69",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
