@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ship Plan"
+  short_description: "Plan, implement, and ship a PR with passing checks."
