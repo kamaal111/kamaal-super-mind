@@ -56,6 +56,9 @@ Load the relevant plugin skill instead of recreating its workflow:
 
 - `software-testing` for any test change or verification strategy, including Java, Swift, and TypeScript testing
 - `plan-mode` for implementation-ready plans that another agent can execute without prior context
+- `ship-plan` when the user invokes it or explicitly requests the complete plan, implement, PR, and monitoring workflow; its invocation includes scoped amend-and-push repairs until checks pass or monitoring limits are reached
+- `ship` for the same implementation, PR, and monitoring workflow without a planning phase, when invoked or explicitly requested
+- `ship-pr` for opening a PR and monitoring its checks when the changes are ready to publish
 - `api-integration-tests` for endpoint integration coverage
 - `swift-snapshot-tests` for SwiftUI screen snapshot coverage
 - `swift-best-practices` for Swift implementation work, including immutable value transformations, exhaustive enum mappings, and compile-time invariants
@@ -72,7 +75,7 @@ Load the relevant plugin skill instead of recreating its workflow:
 - `commit` for inspecting and committing pending Git or GitButler work with scope and branch safety, protected GitButler commits, and recovery guidance
 - `pull-request` for opening or updating single-commit PRs and keeping their title and description synchronized with the commit message, excluding sign-off trailers
 - `refactor-pr-duplication` for reviewing completed task changes (including local work without a PR) or a specified PR against the codebase and consolidating duplicated logic into shared implementations; automatic completion hooks request this review once after implementation. Treat it as a checkpoint, then continue any remaining authorized work, including requested PR monitoring; review gaps must not halt unaffected work
-- `monitor-pr` only when the user explicitly asks to monitor a PR, repair failing checks, and push fixes; never automatically after PR creation or updates
+- `monitor-pr` only when the user explicitly asks to monitor a PR, repair failing checks, and push fixes, including through `ship-pr`, `ship`, or `ship-plan`; never automatically after ordinary PR creation or updates
 - `gitbutler-cli` for GitButler workspace operations and `gitbutler-multi-agent` for shared GitButler work; use `commit` for committing selected changes
 
 ## Verify And Report
