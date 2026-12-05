@@ -50,6 +50,12 @@ Use this skill as a thin baseline for safe repository work. It deliberately does
 - Treat `commit` and `stash` as destructive Git operations, alongside `reset`, `clean`, restore or checkout that overwrites files, branch deletion, history rewriting, and force-push. Do not run any of them unless working in an isolated worktree or the user explicitly authorizes the exact operation.
 - Aim for one commit per pull request. Before adding another commit to a branch that will become a single PR, prefer amending or re-staging into the existing commit over stacking a new one, unless the user asks for separate commits or the work genuinely spans multiple independent PRs.
 
+## Evolve API Signatures
+
+- When a feature changes a function, method, or constructor signature, prefer one canonical entry point. Update affected in-repository callers, tests, and fixtures in the same change. Do not add a shorter overload, convenience initializer, or forwarding wrapper just to keep existing tests compiling. This applies in every language.
+- Require inputs that callers must choose. Use an idiomatic default on the canonical entry point only when omitting the input has a valid meaning for production callers. Do not invent placeholder values to preserve old call sites.
+- Keep a separate entry point when it serves a distinct production use case or preserves an established compatibility contract for supported consumers. Identify the use case or contract before introducing it.
+
 ## Use Specialized Skills
 
 Load the relevant plugin skill instead of recreating its workflow:

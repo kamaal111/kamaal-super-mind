@@ -42,6 +42,7 @@ Use unit tests for isolated logic, integration tests for routing, persistence, m
 - Use fakes or stubs for external services unless an established integration environment is the behavior under test.
 - Inject observable test doubles for credentials, files, or other persistent effects; never use a person's real persistent store in unit tests.
 - Prefer existing global setup and fixtures to fresh per-test mock scaffolding. Extract a shared helper only after real repetition appears.
+- When a production signature changes, migrate test calls and fixtures to the canonical entry point. Keep test-only setup defaults in test fixtures or factories. Follow the [shared API evolution guidance](../production-engineering/SKILL.md#evolve-api-signatures).
 - Keep success and failure assertions in separate tests. Keep assertions flat so a failure identifies one behavior.
 - Disable or isolate caches that could mask later responses. Serialize suites or otherwise isolate shared mutable test state.
 - When a feature sits on a client with an injectable transport, build the real client with a transport double rather than adding a feature-level protocol that fakes the entire client. This exercises the real request pipeline and error mapping.
