@@ -1,0 +1,27 @@
+skills/production-engineering/SKILL.md
+  s_098f1b7575fc80::t_6073fceba63d50 3,20,24-27,29-30,92
+  s_098f1b7575fc80::t_ca65121437502a 28
+.codex-plugin/plugin.json
+  s_098f1b7575fc80::t_4362cd68673b80 3
+README.md
+  s_098f1b7575fc80::t_ca65121437502a 53-54
+  s_098f1b7575fc80::t_6073fceba63d50 169,180
+skills/refactor-pr-duplication/SKILL.md
+  s_098f1b7575fc80::t_6073fceba63d50 3,58-62,64-71
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6c95c25e60490962e9b3623703407bb955118686",
+  "prompts": {},
+  "sessions": {
+    "s_098f1b7575fc80": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2470d-3437-7830-8e67-20079abe5182",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
