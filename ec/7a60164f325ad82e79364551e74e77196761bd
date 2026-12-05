@@ -1,0 +1,27 @@
+skills/swift-best-practices/SKILL.md
+  s_7d296c70af0076::t_de7d19bf4c94f4 10-11
+skills/java-best-practices/SKILL.md
+  s_7d296c70af0076::t_de7d19bf4c94f4 10-11
+skills/production-engineering/SKILL.md
+  s_7d296c70af0076::t_de7d19bf4c94f4 41-54
+skills/typescript-best-practices/SKILL.md
+  s_7d296c70af0076::t_de7d19bf4c94f4 10-11
+.codex-plugin/plugin.json
+  s_7d296c70af0076::t_78ef4c7ad51be8 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ec7a60164f325ad82e79364551e74e77196761bd",
+  "prompts": {},
+  "sessions": {
+    "s_7d296c70af0076": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2471a-27ca-7880-a194-1889b987221d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
