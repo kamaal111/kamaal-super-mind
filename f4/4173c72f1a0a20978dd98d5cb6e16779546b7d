@@ -1,0 +1,23 @@
+skills/production-engineering/SKILL.md
+  s_9fa54df2f6710b::t_0fdea2833c2bb9 53-58
+.codex-plugin/plugin.json
+  s_9fa54df2f6710b::t_7c9908dd81308d 3
+skills/software-testing/SKILL.md
+  s_9fa54df2f6710b::t_0fdea2833c2bb9 45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f44173c72f1a0a20978dd98d5cb6e16779546b7d",
+  "prompts": {},
+  "sessions": {
+    "s_9fa54df2f6710b": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a246bb-513a-79b2-800b-a88917392693",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
