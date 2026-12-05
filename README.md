@@ -168,8 +168,8 @@ exercise the hook commands and JSON protocols without opening live chats.
 
 - `production-engineering` — design-system and component reuse, shared logic, immutability, verification, and safety guidance
 - `plan-mode` — concise, implementation-ready planning and agent handoffs
-- `ship-plan` — plan and implement a change, open a single-commit PR, and monitor and amend failures until checks pass or monitoring limits are reached
-- `ship` — implement a change without a planning phase, open a single-commit PR, and monitor and amend failures until checks pass or monitoring limits are reached
+- `ship-plan` — put implementation, verification, PR creation, and check monitoring in the proposed plan, then carry them through after approval
+- `ship` — implement a change, open a single-commit PR, and monitor and repair its checks. When Plan Mode is active, carry every step into the proposed plan
 - `ship-pr` — open a single-commit PR for existing changes and monitor its checks
 - `ship-rebase` — rebase an open PR onto its base, resolve conflicts, push, and monitor its checks
 - `git-commit-message` — Conventional Commit and pull-request writing

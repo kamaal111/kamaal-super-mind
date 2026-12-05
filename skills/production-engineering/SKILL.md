@@ -84,8 +84,8 @@ Load the relevant plugin skill instead of recreating its workflow:
 
 - `software-testing` for any test change or verification strategy, including Java, Swift, and TypeScript testing
 - `plan-mode` for implementation-ready plans that another agent can execute without prior context
-- `ship-plan` when the user invokes it or explicitly requests the complete plan, implement, PR, and monitoring workflow; its invocation includes scoped amend-and-push repairs until checks pass or monitoring limits are reached
-- `ship` for the same implementation, PR, and monitoring workflow without a planning phase, when invoked or explicitly requested
+- `ship-plan` when the user invokes it or explicitly requests the complete plan, implement, PR, and monitoring workflow. Include implementation, verification, publication, and monitoring in the proposed plan and carry them through after approval
+- `ship` for implementation, opening a single-commit PR, and monitoring and repairing its checks. Execute directly when available and use the `ship-plan` handoff when Plan Mode is active
 - `ship-pr` for opening a PR and monitoring its checks when the changes are ready to publish
 - `ship-rebase` for rebasing an existing PR onto its current base, resolving conflicts through rebase completion, pushing, and monitoring its checks
 - `api-integration-tests` for endpoint integration coverage

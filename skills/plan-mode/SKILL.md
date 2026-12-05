@@ -39,6 +39,7 @@ Start with a one-sentence outcome. Then use the following sections when applicab
 - **Examples**: Concrete examples of the behavior the plan will deliver. See `Examples as Requirements`.
 - **Implementation steps**: Order steps by dependency. For every step, name the file path and the specific symbol, route, schema, component, or configuration block to change. State the precise change, the resulting behavior, relevant data/control flow, compatibility or failure handling, and any required follow-on edits. Include rationale only when it selects between plausible implementations.
 - **Validation**: Derive tests from the `Examples`: each example becomes at least one test case. Name the exact tests to add or change, their cases and assertions, relevant existing tests to run, required commands, and any manual checks. Cover success, failure, authorization/ownership, boundary, migration, or compatibility cases when they apply.
+- **Delivery**: When the requested workflow includes publication or monitoring, include those actions as ordered execution steps with their completion conditions. For `ship` and `ship-plan`, use the [ship-plan handoff](../ship-plan/SKILL.md) so the approved plan carries the full workflow into execution.
 - **Handoff notes**: List only blockers, prerequisites, out-of-scope adjacent issues, or decisions that the implementer cannot discover from the steps.
 
 ## Present Before and After
