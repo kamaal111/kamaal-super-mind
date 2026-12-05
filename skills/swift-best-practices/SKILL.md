@@ -195,6 +195,7 @@ func createUser(email: String, displayName: String, role: UserRole, isActive: Bo
 - Follow local API conventions. When a non-private operation has a meaningful failure domain, prefer an explicit typed failure that callers can handle deliberately.
 - Keep the error domain narrow and concrete. If an error reaches people, provide a user-presentable localized description.
 - Private helpers may throw when that keeps implementation straightforward; translate private failures before crossing a public typed-result boundary.
+- Scope each `do/catch` to the operations that share a recovery, cleanup, or error-reporting decision. When loading and saving need different error handling, handle the load first and exit if it fails. Keep operations together when they share a transaction or rollback. If nested handlers obscure control flow, use sequential handlers or extract an operation with its own error policy.
 
 Example:
 
@@ -217,6 +218,10 @@ func importProfile(from image: UIImage) async -> Result<Profile, ProfileImportEr
     // Perform the import and map failures deliberately.
 }
 ```
+
+## SwiftUI View Composition
+
+- Keep `body` focused on composing views. Move substantial derived values into named private computed properties or helpers. Keep simple local bindings, including conditional bindings, where they make the view easier to read. Keep these calculations free of side effects.
 
 ## Logging
 
