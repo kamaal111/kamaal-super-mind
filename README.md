@@ -50,8 +50,8 @@ unaffected work. Completing the review does not complete the whole request.
 The hook runs when the agent finishes a response cycle, which may include
 many edits, commands, and tests. It compares repository state with a baseline
 captured when you submitted your request. Changed code gets one review that
-searches the codebase for equivalent logic, reuses or extracts shared code
-where worthwhile, and runs the required checks. Local changes work without
+searches the codebase for views, components, and logic it can reuse or
+extract, then runs the required checks. Local changes work without
 a PR; PR reviews retain their existing workflow. The agent skips the review
 when implementation is incomplete, blocked, awaiting input, or already
 reviewed. Unchanged repositories do not trigger a follow-up. You may see an
@@ -166,7 +166,7 @@ exercise the hook commands and JSON protocols without opening live chats.
 
 ## Included Skills
 
-- `production-engineering` — shared implementation, pure-function and immutability preferences, verification, and safety guidance
+- `production-engineering` — design-system and component reuse, shared logic, immutability, verification, and safety guidance
 - `plan-mode` — concise, implementation-ready planning and agent handoffs
 - `ship-plan` — plan and implement a change, open a single-commit PR, and monitor and amend failures until checks pass or monitoring limits are reached
 - `ship` — implement a change without a planning phase, open a single-commit PR, and monitor and amend failures until checks pass or monitoring limits are reached
@@ -177,7 +177,7 @@ exercise the hook commands and JSON protocols without opening live chats.
 - `commit` — inspect and commit pending work with Git and protected GitButler commits
 - `resolve-merge-conflicts` — resolve merge/rebase conflicts in place, non-destructively, for user review
 - `pull-request` — single-commit PRs with titles and descriptions kept in sync
-- `refactor-pr-duplication` — review completed local task changes or PR logic and consolidate duplicates into shared implementations
+- `refactor-pr-duplication` — review completed local or PR changes for missed UI and logic reuse and consolidate duplicates
 - `monitor-pr` — explicitly requested PR monitoring, failure fixes, and pushes until checks pass
 - `dependency-upgrades` — safe dependency upgrades
 - `api-integration-tests` — real endpoint and persistence coverage

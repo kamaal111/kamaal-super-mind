@@ -1,6 +1,6 @@
 ---
 name: production-engineering
-description: Apply cross-project engineering guardrails before and after production software changes. Use for repository discovery, scope control, immutable bindings, shared-logic ownership, validation integrity, final verification, and completion reporting. Use the plugin's specialized skills for language, testing, CI, dependency, or Git workflows.
+description: Apply cross-project engineering guardrails before and after production software changes. Use for repository discovery, reuse of design systems, views, components, and logic, immutable bindings, validation integrity, final verification, and completion reporting. Use the plugin's specialized skills for language, testing, CI, dependency, or Git workflows.
 ---
 
 # Production Engineering
@@ -17,9 +17,16 @@ Use this skill as a thin baseline for safe repository work. It deliberately does
 ## Follow Existing Codebase Patterns
 
 - Prefer the codebase's established patterns over your own stylistic or architectural preferences. Match naming, file organization, abstraction level, dependency usage, data flow, validation, error handling, logging, and test style in the area being changed.
-- Use nearby implementations and comparable features as concrete examples. Reuse existing helpers and extension points before introducing another abstraction, dependency, or parallel approach to the same problem.
+- Use nearby implementations and comparable features as concrete examples.
 - Keep changes focused on the requested behavior. Do not redesign surrounding code, introduce a preferred architecture, or restyle unrelated code merely because another approach seems cleaner or more familiar.
 - When conventions differ across the repository, follow the relevant maintained code in the affected area and explicit repository instructions. Do not copy a known defect or unsafe behavior for consistency. Depart from an established pattern only when the task, correctness, security, or a demonstrated limitation requires it; keep the departure narrow and explain the reason in the completion report.
+
+## Reuse Views, Components, And Logic
+
+- Before implementing a feature, inspect comparable features and search the existing design system and shared code for views, components, and logic that already solve the same problem. Reuse the implementation directly when its contract fits.
+- Build UI with the product's established design system, including its components, tokens, and interaction patterns. For comparable flows, follow the same conventions for loading, empty and error states, validation, and accessibility where applicable.
+- When a close match needs a variation, extend or compose the existing implementation for the concrete needs of both callers. If reusable UI or logic is owned by one feature, extract the common part into the nearest suitable shared layer. In the same change, migrate the existing and new features to it and remove redundant implementations. Keep feature-specific state and rules with their callers.
+- Preserve existing callers' intended appearance and behavior and verify them alongside the new feature. Add a separate implementation only for a genuinely distinct contract or when sharing would break an existing contract. Explain the reason in the completion report.
 
 ## Default To Immutable Bindings And Data
 
@@ -42,7 +49,6 @@ Use this skill as a thin baseline for safe repository work. It deliberately does
 ## Preserve Correctness
 
 - Identify the contract and owner of the behavior before changing it.
-- Search for a shared owner before copying non-trivial logic. Move reusable behavior to the lowest suitable layer and remove the old copy unless the difference is intentional and explicit.
 - Validate unknown data at boundaries and preserve typed data flow. Do not use casts, type assertions, lint disables, or suppression comments to force an invalid design through.
 - Prefer compile-time guarantees over runtime crash paths in every language. Use the language's type system, exhaustive pattern matching, total typed mappings, or construction rules to make invalid states unrepresentable and missing cases fail compilation or typechecking. Do not replace compiler-checkable completeness with assertions, panics, traps, forced unwraps, or catch-all exceptions merely to shorten an implementation. Where the language cannot express the guarantee, validate explicitly and handle real failures deliberately; external input still needs runtime validation.
 - Treat uncertain ownership of user-scoped data as a security issue. Scope reads and writes through the authenticated ownership boundary.
@@ -83,7 +89,7 @@ Load the relevant plugin skill instead of recreating its workflow:
 - `resolve-merge-conflicts` for resolving merge, rebase, or cherry-pick conflicts in place without destructive Git commands
 - `commit` for inspecting and committing pending Git or GitButler work with scope and branch safety, protected GitButler commits, and recovery guidance
 - `pull-request` for opening or updating single-commit PRs and keeping their title and description synchronized with the commit message, excluding sign-off trailers
-- `refactor-pr-duplication` for reviewing completed task changes (including local work without a PR) or a specified PR against the codebase and consolidating duplicated logic into shared implementations; automatic completion hooks request this review once after implementation. Treat it as a checkpoint, then continue any remaining authorized work, including requested PR monitoring; review gaps must not halt unaffected work
+- `refactor-pr-duplication` for reviewing completed local or PR changes for missed reuse of design systems, views, components, and logic, and consolidating duplicates. Automatic completion hooks request this review once after implementation. Treat it as a checkpoint and continue remaining authorized work, including requested PR monitoring
 - `monitor-pr` only when the user explicitly asks to monitor a PR, repair failing checks, and push fixes, including through `ship-rebase`, `ship-pr`, `ship`, or `ship-plan`; never automatically after ordinary PR creation or updates
 - `gitbutler-cli` for GitButler workspace operations and `gitbutler-multi-agent` for shared GitButler work; use `commit` for committing selected changes
 
