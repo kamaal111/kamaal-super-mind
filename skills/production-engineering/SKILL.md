@@ -38,6 +38,20 @@ Use this skill as a thin baseline for safe repository work. It deliberately does
 - Binding reassignment and mutation of the referenced value are separate decisions. When the language permits, keep the binding immutable even if a locally owned value needs controlled mutation to build a result. Confine such mutation to values the function creates and owns, with no externally observable mutation.
 - Prefer straightforward composition over elaborate functional abstractions. Do not force loops into `map` or `reduce`, add an FP library, or copy large structures mechanically merely to appear functional.
 
+## Avoid Magic Numbers
+
+- When adding or changing code, give numeric values that encode a business
+  rule, default, limit, timeout, or protocol meaning a clear name, even when
+  they appear only once. Reuse an existing constant, enum, design token,
+  configuration value, or standard library symbol for the same concept.
+- Place a new constant in the narrowest scope that owns the rule. Use a
+  domain-specific name and make the units explicit in the type or name, such
+  as `maxUploadBytes`. Share a value only when the callers follow the same
+  rule. Use configuration when the value needs to vary by deployment or caller.
+- Keep literals inline when their meaning is obvious from the expression, such
+  as adding `1` to an index or comparing a count to `0`. Before finishing,
+  review added and changed numeric literals for hidden rules.
+
 ## Keep Performance In Mind
 
 - Consider traversal count, intermediate allocations, repeated computation, and algorithmic complexity while writing code. Prefer a clear single-pass transformation over eager filtering followed by mapping when the intermediate collection has no independent use.

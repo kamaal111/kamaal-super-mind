@@ -7,6 +7,8 @@ description: Write, edit, or refactor Java source with immutable data, pure tran
 
 Follow the repository's established Java style first. Use these rules where the local codebase has no stronger convention.
 
+Apply the [shared guidance on magic numbers](../production-engineering/SKILL.md#avoid-magic-numbers) when introducing or changing numeric literals.
+
 ## Prefer Immutable Data And Pure Transformations
 
 - Prefer immutable data and functions that return results rather than modifying arguments, instance fields, captured state, or static shared state. Keep I/O and intentional state changes in operations with an explicit owner and contract.

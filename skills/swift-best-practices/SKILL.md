@@ -7,6 +7,8 @@ description: Write, edit, or refactor clear and resilient Swift source. Use when
 
 Follow the repository's established Swift style first. Use these rules where the local codebase has no stronger convention.
 
+Apply the [shared guidance on magic numbers](../production-engineering/SKILL.md#avoid-magic-numbers) when introducing or changing numeric literals.
+
 ## Prefer Immutable Value Transformations
 
 - Default to `let` bindings and prefer value types for data. Return transformed values instead of changing caller-owned data with `inout`, reference-type properties, or shared storage.

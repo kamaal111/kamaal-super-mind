@@ -7,6 +7,8 @@ description: Write, edit, or refactor clear, resilient TypeScript source. Use wh
 
 Follow the repository's established TypeScript style first. Use these rules where the local codebase has no stronger convention.
 
+Apply the [shared guidance on magic numbers](../production-engineering/SKILL.md#avoid-magic-numbers) when introducing or changing numeric literals.
+
 ## Prefer Pure Transformations
 
 - Prefer pure functions that return new values. Treat parameters and nested data as read-only; do not mutate caller-owned objects or arrays, or write to captured, global, or shared state from transformation logic.
