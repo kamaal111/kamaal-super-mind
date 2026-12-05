@@ -1,0 +1,3 @@
+interface:
+  display_name: "Ship Rebase"
+  short_description: "Rebase an open PR, push, and monitor its checks."
