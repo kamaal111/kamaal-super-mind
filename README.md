@@ -171,6 +171,7 @@ exercise the hook commands and JSON protocols without opening live chats.
 - `ship-plan` — plan and implement a change, open a single-commit PR, and monitor and amend failures until checks pass or monitoring limits are reached
 - `ship` — implement a change without a planning phase, open a single-commit PR, and monitor and amend failures until checks pass or monitoring limits are reached
 - `ship-pr` — open a single-commit PR for existing changes and monitor its checks
+- `ship-rebase` — rebase an open PR onto its base, resolve conflicts, push, and monitor its checks
 - `git-commit-message` — Conventional Commit and pull-request writing
 - `reword-git-commit` — safely rewrite a commit message as a Conventional Commit from its diff
 - `commit` — inspect and commit pending work with Git and protected GitButler commits
