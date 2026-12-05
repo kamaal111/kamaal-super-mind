@@ -1,6 +1,6 @@
 ---
 name: refactor-pr-duplication
-description: Review completed task changes or a specified PR for duplicated logic across the codebase and refactor it into existing or newly extracted shared implementations.
+description: Review completed task changes or a specified PR for missed reuse of design systems, views, components, and logic. Refactor duplicates into shared implementations.
 ---
 
 # Refactor Duplication
@@ -55,20 +55,20 @@ of the request.
 
 ## Refactor And Verify
 
-- Inspect the changed logic in context, then search across the codebase
-  for equivalent behavior, including unchanged files and existing shared
-  utilities or services. Do not limit the review to duplicated lines in
-  the diff: logic can be equivalent despite different names or syntax.
+- Inspect the changed UI and logic in context. Search comparable features,
+  the design system, and shared utilities or services for equivalent
+  components, interaction patterns, and behavior, including in unchanged
+  files. Look for equivalent responsibilities even when names or syntax
+  differ.
 - Prefer reusing an existing implementation when its contract fits.
-  Otherwise extract the duplicated behavior to a central owner at the
-  lowest suitable shared layer, following repository conventions. Update
-  the affected callers, including matching copies outside the diff, so
-  they use that owner and the redundant implementations are removed.
-- Preserve behavior, validation, errors, and side effects at each caller.
-  Check apparent duplicates for intentional differences; keep those
-  differences explicit instead of forcing unrelated behavior into one
-  abstraction. Keep the refactor tied to logic introduced or touched by
-  the task or PR rather than expanding into unrelated cleanup.
+  Compose or adapt close matches for the concrete needs of affected
+  callers. If the reusable part is feature-owned, extract it to the nearest
+  suitable shared layer. Migrate the original and new callers, including
+  matching copies outside the diff, and remove redundant implementations.
+- Preserve each caller's intended appearance, interactions, accessibility,
+  validation, errors, and side effects. Keep intentional differences
+  explicit and keep the refactor tied to behavior introduced or touched by
+  the task or PR.
 - Run relevant checks for the shared implementation and affected callers,
   adding or adjusting behavioral tests when needed, then run the
   repository-required verification. Recheck the final diff for remaining
