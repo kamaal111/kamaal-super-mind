@@ -59,6 +59,11 @@ Use unit tests for isolated logic, integration tests for routing, persistence, m
 - For persistence, use project fixtures or factories, keep data minimal, assert writes in storage, and follow the repository's cleanup, transaction, migration, or container setup.
 - Format request or response fixtures over multiple indented lines so failures remain readable.
 
+## Released Artifacts
+
+- When changing package exports, generated configuration, CLI entry points, or supported runtimes, build the release artifact with the repository's packaging command and exercise the affected public entry point from an isolated consumer fixture.
+- Give the fixture only the dependencies a real consumer needs. Use the supported runtime relevant to the change and verify that imports, generated files, or commands work from the installed artifact. This covers missing files and dependency resolution that can work in the source checkout because of workspace links or development dependencies.
+
 ## Debug And Verify
 
 Reproduce failures with the smallest relevant command and read the full output before editing. Determine whether production code, the test, or setup is wrong. For flakiness, identify the uncontrolled dependency rather than adding sleeps, broad retries, or arbitrary waits. Update dependent tests when contracts or types change.

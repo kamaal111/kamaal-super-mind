@@ -14,6 +14,11 @@ Follow the repository's established TypeScript style first. Use these rules wher
 - Use non-mutating collection operations or copy before sorting or updating, respecting the configured runtime target. A shallow copy still shares nested objects; do not mutate them through the copy.
 - Keep side effects in explicit orchestration or state-owner operations. Local mutation of newly created, unshared values is acceptable when clearer or more efficient; do not force loops into `reduce` or introduce FP abstractions solely for style.
 
+## Preserve Object Spread Semantics
+
+- Check which keys are present and which values win before rewriting an object spread. An omitted key and an own property set to `undefined` can behave differently in a patch payload or merge. Preserve omission when it means “leave this field unchanged.”
+- Make override order easy to read. Later properties win, so place a spread before or after explicit properties according to the intended precedence. Preserve the existing order when moving a spread would change which value wins.
+
 ## Collection Performance
 
 - Array `filter` and `map` are eager: `items.filter(predicate).map(mapper)` traverses the filtered items again and allocates an intermediate array. Prefer a clear `for...of` loop that tests each item and appends the transformed matches to a locally owned result when that intermediate array has no independent use.
@@ -39,6 +44,7 @@ Follow the repository's established TypeScript style first. Use these rules wher
 - Represent expected absence and failure in the type system instead of returning misleading placeholder values.
 - Narrow optional values at the point their presence becomes required. Do not defer an unsafe assumption to a distant caller.
 - Use discriminated unions for finite state or result domains when callers need to handle each case explicitly.
+- Scope `try` blocks to the work that shares a recovery, cleanup, or error-reporting decision. When a load and a save need different handling, handle each at its own boundary and stop before saving if loading fails. Keep a shared handler for operations that use the same transaction or rollback. If nested handlers obscure control flow, flatten them or extract a helper with a clear responsibility.
 
 ## Compile-Time Checks And Exhaustive Mapping
 
