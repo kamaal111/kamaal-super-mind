@@ -1,12 +1,14 @@
 ---
 name: monitor-pr
-description: Monitor a GitHub PR's checks, fix failures, and push again until checks pass. Use only when the user explicitly asks to monitor a PR; never automatically after creating or updating one.
+description: Monitor a GitHub PR's checks, fix failures, and push again until checks pass. Use for explicit monitoring requests, including shipping workflows that request monitoring.
 ---
 
 # Monitor PR
 
-- Start only on an explicit monitoring request. Identify the requested PR,
-  its repository, head branch, and full published head SHA using `gh pr view`.
+- Start only on an explicit monitoring request, including a request made
+  through `ship`, `ship-plan`, `ship-pr`, or `ship-rebase`. Identify the
+  requested PR, its repository, head branch, and full published head SHA
+  using `gh pr view`.
   Confirm the local Git or GitButler branch owns that PR before editing.
 - Run `python3 scripts/pr-status.py <pr> --commit <sha>` from the target
   repository, resolving the script relative to this skill. It prints JSON
