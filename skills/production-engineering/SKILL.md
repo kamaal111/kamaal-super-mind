@@ -1,6 +1,6 @@
 ---
 name: production-engineering
-description: Apply cross-project engineering guardrails before and after production software changes. Use for repository discovery, scope control, shared-logic ownership, validation integrity, final verification, and completion reporting; use the plugin's specialized skills for language, testing, CI, dependency, or Git workflows.
+description: Apply cross-project engineering guardrails before and after production software changes. Use for repository discovery, scope control, immutable bindings, shared-logic ownership, validation integrity, final verification, and completion reporting. Use the plugin's specialized skills for language, testing, CI, dependency, or Git workflows.
 ---
 
 # Production Engineering
@@ -21,12 +21,14 @@ Use this skill as a thin baseline for safe repository work. It deliberately does
 - Keep changes focused on the requested behavior. Do not redesign surrounding code, introduce a preferred architecture, or restyle unrelated code merely because another approach seems cleaner or more familiar.
 - When conventions differ across the repository, follow the relevant maintained code in the affected area and explicit repository instructions. Do not copy a known defect or unsafe behavior for consistency. Depart from an established pattern only when the task, correctness, security, or a demonstrated limitation requires it; keep the departure narrow and explain the reason in the completion report.
 
-## Prefer Pure Functions And Immutable Data
+## Default To Immutable Bindings And Data
 
+- Declare new and changed bindings as non-reassignable by default, using the language's idiom (`const` in TypeScript, `let` in Swift, `final` in Java). Initialize from a conditional expression, exhaustive match, or returned value when that expresses the result directly.
+- Use a reassignable binding only when a clear immutable formulation cannot meet a concrete requirement, such as a loop that must carry state between iterations or an API that requires a mutable binding. Keep reassignment in the narrowest scope and keep the reason clear from the code. Review new and changed mutable bindings before finishing and convert any that lack a concrete need.
 - Prefer pure functions for calculations, validation, and transformations: take explicit inputs and return results without changing caller-owned data or external state.
 - Treat parameters and their reachable data as read-only. Return new values instead of mutating arguments, including nested objects and collections.
 - Pass dependencies explicitly. Keep I/O and intentional state changes at clear boundaries with an explicit owner and contract; avoid hidden writes to globals, captured variables, or shared state from transformation logic.
-- Local mutation is acceptable when confined to values created and owned by the function, with no externally observable mutation, and it improves clarity or performance. A local reference to caller-owned data is not local ownership.
+- Binding reassignment and mutation of the referenced value are separate decisions. When the language permits, keep the binding immutable even if a locally owned value needs controlled mutation to build a result. Confine such mutation to values the function creates and owns, with no externally observable mutation.
 - Prefer straightforward composition over elaborate functional abstractions. Do not force loops into `map` or `reduce`, add an FP library, or copy large structures mechanically merely to appear functional.
 
 ## Keep Performance In Mind
