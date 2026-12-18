@@ -14,8 +14,13 @@ description: Monitor a GitHub PR's checks, fix failures, and push again until ch
   repository, resolving the script relative to this skill. It prints JSON
   containing the PR URL, head SHA, check names, states, links, and aggregate
   `status`. It requires Python 3 and an authenticated GitHub CLI (`gh`).
+- On `no_ci`, finish successfully immediately. Report the PR URL and SHA
+  and say CI was skipped because no checks were detected. The script checks
+  for active Actions workflows, classic branch protection requiring checks,
+  and checks on the base commit when the PR has no checks. External CI can
+  be invisible to this heuristic. Report lookup errors as blockers.
 - On `pending`, wait 30 seconds and poll again, keeping the user informed.
-  No checks yet means pending, not success. On `passed`, report the PR URL
+  On `passed`, report the PR URL
   and verified SHA, then stop monitoring. On `closed`, stop and report it.
 - On `failed`, read the failed check logs (for Actions, use
   `gh run view <run-id> --log-failed`). Fix the cause within the PR's scope,

@@ -5,6 +5,7 @@ import argparse
 import json
 import subprocess
 import sys
+from urllib.parse import urlsplit
 
 
 def check_status(check):
@@ -66,6 +67,67 @@ def snapshot(pr, sha):
     return {"url": pr["url"], "head": sha, "status": status, "checks": checks}
 
 
+BASE_QUERY = """
+query($owner: String!, $repo: String!, $ref: String!, $oid: GitObjectID!) {
+  repository(owner: $owner, name: $repo) {
+    ref(qualifiedName: $ref) {
+      branchProtectionRule { requiresStatusChecks }
+    }
+    object(oid: $oid) {
+      ... on Commit { statusCheckRollup { state } }
+    }
+  }
+}
+"""
+
+
+def gh_json(*args):
+    response = subprocess.run(
+        ["gh", *args],
+        check=True,
+        text=True,
+        capture_output=True,
+        timeout=60,
+    )
+    return json.loads(response.stdout)
+
+
+def has_ci(pr):
+    url = urlsplit(pr["url"])
+    owner, repo, _, _ = url.path.strip("/").split("/")
+    pages = gh_json(
+        "api",
+        "--hostname",
+        url.hostname,
+        f"repos/{owner}/{repo}/actions/workflows?per_page=100",
+        "--paginate",
+        "--slurp",
+    )
+    if any(w["state"] == "active" for page in pages for w in page["workflows"]):
+        return True
+    base = gh_json(
+        "api",
+        "--hostname",
+        url.hostname,
+        "graphql",
+        "-f",
+        f"query={BASE_QUERY}",
+        "-f",
+        f"owner={owner}",
+        "-f",
+        f"repo={repo}",
+        "-f",
+        f"ref=refs/heads/{pr['baseRefName']}",
+        "-f",
+        f"oid={pr['baseRefOid']}",
+    )["data"]["repository"]
+    rule = base["ref"]["branchProtectionRule"]
+    return (
+        bool(rule and rule["requiresStatusChecks"])
+        or base["object"]["statusCheckRollup"] is not None
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pr", help="PR number or URL")
@@ -73,21 +135,17 @@ def main():
         "--commit", required=True, help="Full expected published head SHA"
     )
     args = parser.parse_args()
-    response = subprocess.run(
-        [
-            "gh",
-            "pr",
-            "view",
-            args.pr,
-            "--json",
-            "url,state,headRefOid,statusCheckRollup",
-        ],
-        check=True,
-        text=True,
-        capture_output=True,
-        timeout=60,
+    pr = gh_json(
+        "pr",
+        "view",
+        args.pr,
+        "--json",
+        "url,state,headRefOid,statusCheckRollup,baseRefName,baseRefOid",
     )
-    print(json.dumps(snapshot(json.loads(response.stdout), args.commit), indent=2))
+    result = snapshot(pr, args.commit)
+    if result["status"] == "pending" and not result["checks"] and not has_ci(pr):
+        result["status"] = "no_ci"
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":

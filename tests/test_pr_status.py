@@ -155,13 +155,60 @@ class PrStatusTests(unittest.TestCase):
                 "view",
                 "1",
                 "--json",
-                "url,state,headRefOid,statusCheckRollup",
+                "url,state,headRefOid,statusCheckRollup,baseRefName,baseRefOid",
             ],
             check=True,
             text=True,
             capture_output=True,
             timeout=60,
         )
+
+    def test_empty_pr_prechecks_ci_before_waiting(self):
+        for active, required, rollup, expected in [
+            (False, False, None, "no_ci"),
+            (True, False, None, "pending"),
+            (False, True, None, "pending"),
+            (False, False, {"state": "SUCCESS"}, "pending"),
+        ]:
+            with self.subTest(active=active, required=required, rollup=rollup):
+                data = pr(
+                    [],
+                    url="https://github.com/org/project/pull/1",
+                    baseRefName="main",
+                    baseRefOid="b" * 40,
+                )
+                workflows = [
+                    {
+                        "workflows": [
+                            {"state": "active" if active else "disabled_manually"}
+                        ]
+                    }
+                ]
+                base = {
+                    "ref": {
+                        "branchProtectionRule": {"requiresStatusChecks": True}
+                        if required
+                        else None
+                    },
+                    "object": {"statusCheckRollup": rollup},
+                }
+                responses = [data, workflows, {"data": {"repository": base}}]
+                output = io.StringIO()
+                with (
+                    patch("sys.argv", [str(SCRIPT), "1", "--commit", SHA]),
+                    patch.object(
+                        pr_status.subprocess,
+                        "run",
+                        side_effect=[
+                            subprocess.CompletedProcess([], 0, json.dumps(item))
+                            for item in responses
+                        ],
+                    ) as command,
+                    redirect_stdout(output),
+                ):
+                    pr_status.main()
+                self.assertEqual(json.loads(output.getvalue())["status"], expected)
+                self.assertEqual(command.call_count, 2 if active else 3)
 
     def test_api_errors_propagate_without_printing_a_success_snapshot(self):
         output = io.StringIO()
