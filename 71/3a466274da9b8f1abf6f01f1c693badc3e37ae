@@ -1,0 +1,26 @@
+skills/monitor-pr/scripts/pr-status.py
+  s_4dfe79aab2dd65::t_221580882345b2 84-130,138-143
+  s_4dfe79aab2dd65::t_db851da84a4ba9 8,70-83,145-148
+.codex-plugin/plugin.json
+  s_4dfe79aab2dd65::t_221580882345b2 3
+skills/monitor-pr/SKILL.md
+  s_4dfe79aab2dd65::t_e65e6f10420050 17-21,23
+tests/test_pr_status.py
+  s_4dfe79aab2dd65::t_a750e1e26fe337 158,166-212
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "713a466274da9b8f1abf6f01f1c693badc3e37ae",
+  "prompts": {},
+  "sessions": {
+    "s_4dfe79aab2dd65": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28a6d-ac9b-7a32-9e0e-d106d52e508b",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Kamaal Farah <kamaal.f1@gmail.com>"
+    }
+  }
+}
